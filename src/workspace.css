@@ -1,0 +1,134 @@
+/* Shared surfaces and controls for the Daywell workspace. */
+.daywell-shell {
+  --primary: #224636;
+  --on-primary: #fff;
+  --paper: var(--tile);
+  min-height: 100dvh;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.daywell-shell.theme-dark { --primary: #d9eaa2; --on-primary: #19362a; }
+.daywell-shell .sidebar .nav-item:hover,
+.daywell-shell .sidebar .profile:hover { background: #345447; color: #fff; }
+.daywell-shell .sidebar [aria-current="page"] { background: #d9eaa2; color: #19362a; }
+.daywell-shell .sidebar .profile { padding: 12px 15px; }
+.daywell-shell .profile-copy b { font-size: 15px; }
+.workspace-page { gap: 16px; min-width: 0; }
+.workspace-page .today-title { margin: 0 0 11px; flex-wrap: wrap; }
+.workspace-page h2, .daywell-shell .modal-header h2, .access-card h1,
+.daywell-shell .elora-thread h2 {
+  margin: 0;
+  font: normal 29px/1.15 Georgia, serif;
+  letter-spacing: -.045em;
+  color: var(--ink);
+}
+.workspace-page p, .access-card p, .today-empty { line-height: 1.5; color: var(--quiet); }
+.daywell-shell .card, .daywell-shell .modal-card, .library-tools {
+  background: var(--tile); color: var(--ink); border: 1px solid var(--edge);
+  border-radius: 19px; box-shadow: none;
+}
+.daywell-shell :is(.add-food-btn, .save-goal), .access-card button, .journal-sheet .edit-label {
+  background: var(--primary); color: var(--on-primary); border: 0;
+  border-radius: 24px; font: 600 14px/1.35 "Segoe UI", sans-serif;
+  min-height: 40px; height: auto; padding: 9px 16px; box-shadow: none;
+}
+.daywell-shell button:disabled { cursor: default; opacity: .55; }
+.daywell-shell :is(.library-tools,.food-editor,.access-card,.goal-stepper) :is(input,select),
+.daywell-shell .elora-compose textarea {
+  color: var(--ink); background: var(--tile); border: 1px solid var(--quiet);
+  padding: 10px 12px; border-radius: 10px; min-width: 0; font: inherit;
+}
+.daywell-shell label, .food-editor legend { font-size: 14px; font-weight: 600; }
+.daywell-shell :focus-visible { outline: 3px solid #709e83; outline-offset: 2px; }
+
+/* Diary */
+.journal-layout { display: grid; grid-template-columns: minmax(0,2fr) minmax(215px,1fr); gap: 16px; align-items: start; }
+.journal-aside { display: grid; gap: 16px; }
+.journal-total { background: #24483a; color: #fafcf4; border-color: transparent; }
+.journal-total h2, .journal-total p { color: inherit; }
+.journal-total strong { display: block; margin: 19px 0 5px; font: normal 50px/1 Georgia, serif; letter-spacing: -.06em; }
+.journal-total strong small { font: 15px "Segoe UI", sans-serif; letter-spacing: 0; }
+.journal-week { background: var(--herb); }
+.activity-week { display: flex; gap: 5px; margin-top: 16px; }
+.activity-week div { flex: 1; text-align: center; font-size: 12px; color: var(--quiet); }
+.activity-week i { display: block; height: 7px; margin-bottom: 6px; background: var(--edge); border-radius: 4px; }
+.activity-week i.logged { background: #668e69; }
+.journal-sheet .week-strip { padding: 4px; margin: 15px -4px; gap: 4px; }
+.date-tab { display: grid; justify-items: center; gap: 3px; flex: 1 0 58px; padding: 9px 3px; border: 0; border-radius: 10px; color: var(--quiet); background: var(--filter); }
+.date-tab b { font: normal 25px Georgia, serif; color: inherit; }
+.date-tab span, .date-tab small { font-size: 12px; }
+.date-tab[aria-pressed="true"] { color: #f8fbed; background: #24483a; }
+.journal-day { padding-top: 16px; border-top: 1px solid var(--edge); }
+.journal-day p { margin: 5px 0 10px; }
+.journal-sheet .edit-label { background: var(--filter); color: var(--ink); min-height: 0; font-size: 12px; padding: 5px 9px; }
+.entry-name small { color: var(--quiet); }
+
+/* Library, progress and preferences */
+.library-tools { padding: 18px 22px; background: var(--herb); align-items: end; }
+.library-tools label { flex: 1 1 130px; min-width: 0; }
+.catalog-page .library-tools label:first-child { flex-grow: 3; }
+.workspace-page .library-tools button, .food-editor form > button, .entry-actions button:not(.add-food-btn) {
+  min-height: 40px; background: var(--tile); border: 1px solid var(--edge); color: var(--ink);
+  border-radius: 20px; padding: 8px 14px; font-size: 14px;
+}
+.library-grid { grid-template-columns: repeat(auto-fill,minmax(min(100%,210px),1fr)); }
+.food-tile { padding: 22px; }
+.food-tile h2 { font-size: 25px; margin: 0 0 4px; }
+.food-tile p { margin: 2px 0; }
+.food-tile .tile-nutrition { margin: 10px 0 18px; }
+.tile-nutrition b { color: var(--ink); }
+.catalog-page > p button, .today-empty button { color: var(--ink); background: transparent; border: 0; text-decoration: underline; font: inherit; }
+.report-period { font-size: 14px; }
+.report-row { padding: 7px 0; color: var(--ink); }
+.report-row progress { appearance: none; height: 8px; border: 0; border-radius: 10px; background: var(--filter); overflow: hidden; }
+.report-row progress::-webkit-progress-bar { background: var(--filter); }
+.report-row progress::-webkit-progress-value { background: #678968; border-radius: inherit; }
+.report-row progress::-moz-progress-bar { background: #678968; border-radius: inherit; }
+.report-comparison { display: flex; flex-wrap: wrap; gap: 8px 26px; padding: 12px 16px; background: var(--herb); border-radius: 12px; }
+.settings-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; align-items: stretch; }
+.settings-grid .access-card { grid-row: span 2; align-content: start; }
+.settings-grid .setting-row { align-content: center; background: var(--herb); }
+.settings-grid .setting-row:last-child { background: var(--aqua); }
+.access-page { padding: clamp(20px,6vw,70px) 15px; margin: 0 auto; }
+.access-card h1 { font-size: clamp(38px,6vw,55px); }
+.access-card p { margin: 4px 0; }
+.access-card button:not(.add-food-btn) { background: var(--filter); color: var(--ink); }
+.access-card form { border-top: 1px solid var(--edge); padding-top: 16px; }
+
+/* Editors and chat */
+.modal-backdrop { z-index: 12; }
+.modal-card { max-height: 90dvh; overflow: auto; }
+.daywell-shell .modal-header { gap: 12px; }
+.daywell-shell .close-modal, .daywell-shell .goal-stepper > button { flex: none; color: var(--ink); background: var(--filter); }
+.daywell-shell .goal-description, .daywell-shell .search-result small { color: var(--quiet); font-size: 14px; }
+.daywell-shell .goal-stepper, .portion-preview { background: var(--herb); border-radius: 12px; border: 1px solid var(--edge); padding: 12px; }
+.goal-stepper { gap: 12px; margin-bottom: 16px; }
+.daywell-shell .goal-stepper input { width: 100%; margin-top: 5px; }
+.food-editor fieldset { min-width: 0; border-color: var(--edge); }
+.daywell-shell .search-result { background: var(--tile); border-color: var(--edge); color: var(--ink); flex-wrap: wrap; justify-content: space-between; }
+.daywell-shell .search-result:hover { background: var(--filter); }
+.entry-actions { flex-wrap: wrap; }
+.elora-bubble, .daywell-shell .elora-head { background: #24483a; }
+.daywell-shell .elora-chat { --chat-bg: var(--canvas); --chat-ink: var(--ink); --chat-line: var(--edge); }
+.elora-head strong { font: normal 26px/1.1 Georgia,serif; letter-spacing: -.04em; }
+.elora-head button { background: transparent; }
+.elora-prompts button, .elora-turn { border-radius: 14px; background: var(--tile); }
+.elora-turn { padding: 12px 16px; border: 1px solid var(--edge); }
+.elora-turn:first-child, .elora-turn:nth-child(odd) { background: var(--herb); }
+.elora-compose button { background: var(--primary); color: var(--on-primary); border-radius: 50%; flex: none; }
+.elora-full .elora-thread { padding-top: clamp(20px,4vh,48px); }
+@media (max-width: 1000px) {
+  .journal-layout { grid-template-columns: minmax(0,1fr); }
+  .journal-aside { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 720px) {
+  .workspace-page { gap: 12px; }
+  .workspace-page .today-title { margin-bottom: 6px; }
+  .workspace-page h2, .daywell-shell .modal-header h2 { font-size: 25px; }
+  .journal-layout, .journal-aside, .settings-grid { grid-template-columns: minmax(0,1fr); gap: 12px; }
+  .settings-grid .access-card { grid-row: auto; }
+  .library-tools, .daywell-shell .card { padding: 17px 18px; border-radius: 15px; }
+  .library-tools label { flex: 1 1 135px; }
+  .report-row { margin: 8px 0; }
+  .modal-backdrop { padding: 10px; }
+}

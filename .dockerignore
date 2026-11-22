@@ -1,0 +1,13 @@
+**
+!Dockerfile
+!package.json
+!package-lock.json
+!pyproject.toml
+!uv.lock
+!index.html
+!vite.config.js
+!src/
+!src/**
+!server/
+!server/*.py
+!server/schema.sql
