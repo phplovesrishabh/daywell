@@ -56,12 +56,16 @@ export default function Elora() {
     try {
       const response = await fetch('/api/elora/chat', {method:'POST', headers:{'Content-Type':'application/json'},
         body:JSON.stringify({messages:context}), signal:controller.current.signal});
-      const data = await response.json();
-      if (!response.ok) throw new Error(data.detail || 'Please try again.');
+      const retryMessage = 'Elora couldn’t reply this time. Your question is ready to resend.';
+      const data = await response.json().catch(() => null);
+      if (!response.ok) {
+        throw new Error(typeof data?.detail === 'string' ? data.detail : retryMessage);
+      }
+      if (typeof data?.answer !== 'string' || !data.answer.trim()) throw new Error(retryMessage);
       setMessages([...turns, {role:'model', text:data.answer}]);
     } catch (err) {
       if (err.name !== 'AbortError') {
-        setMessages(turns.slice(0,-1)); setDraft(text); setError(err.message);
+        setMessages(turns.slice(0,-1)); setDraft(text); setError(err instanceof TypeError ? 'Check your connection and send your question again.' : err.message);
       }
     } finally { controller.current = null; setBusy(false); }
   }
